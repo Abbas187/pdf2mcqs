@@ -59,8 +59,8 @@ export function PDFUploader({ onTextExtracted, onQuizGenerated }: PDFUploaderPro
     }
 
     // Validate file size
-    if (file.size > 5 * 1024 * 1024) {
-      setError("File size must be less than 5MB.");
+    if (file.size > 30 * 1024 * 1024) {
+      setError("File size must be less than 30MB.");
       return;
     }
 
@@ -69,7 +69,7 @@ export function PDFUploader({ onTextExtracted, onQuizGenerated }: PDFUploaderPro
 
     try {
       const text = await extractPDFText(file);
-      
+
       if (!text || text.trim().length < 50) {
         setError("Could not extract enough text from the PDF. Please ensure it's a text-based PDF (not scanned images).");
         setIsProcessing(false);
@@ -113,11 +113,10 @@ export function PDFUploader({ onTextExtracted, onQuizGenerated }: PDFUploaderPro
         </CardHeader>
         <CardContent>
           <div
-            className={`border-2 border-dashed rounded-xl p-12 text-center transition-colors ${
-              isDragging
+            className={`border-2 border-dashed rounded-xl p-12 text-center transition-colors ${isDragging
                 ? "border-blue-500 bg-blue-50"
                 : "border-gray-300 hover:border-gray-400"
-            }`}
+              }`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
@@ -141,7 +140,7 @@ export function PDFUploader({ onTextExtracted, onQuizGenerated }: PDFUploaderPro
             >
               {isProcessing ? "Processing..." : "Select PDF File"}
             </Button>
-            <p className="text-xs text-gray-400 mt-4">Maximum file size: 5MB</p>
+            <p className="text-xs text-gray-400 mt-4">Maximum file size: 30MB</p>
           </div>
 
           {error && (
